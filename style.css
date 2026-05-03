@@ -6,7 +6,7 @@
 
 body {
     font-family: Baskerville Old Face;
-    background: linear-gradient(135deg, #ffffff 0%, #a8d8f0 50%, #c443f7 100%);
+    background: linear-gradient(135deg, #65ebf5 0%, #ffffff 50%, #f82665 100%);
     padding: 20px;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -22,6 +22,9 @@ nav {
     justify-content: space-between;
     margin-bottom: 24px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    /* position: sticky;
+    top: 0;
+    z-index: 1000; */
 }
 
 .logo {
@@ -31,8 +34,11 @@ nav {
     letter-spacing: 1px;
 }
 
-.logo span {
-    color: #f06292;
+.logo-btn{
+    background-color: aqua;
+    border:none;
+    border-radius:5px;
+    padding : 15px 15px; 
 }
 
 nav ul {

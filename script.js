@@ -1,10 +1,12 @@
 const income = document.getElementById("totalIncome");
 const expense = document.getElementById("totalExpense");
 const balance = document.getElementById("balance");
-const Amount = document.getElementById("amount").value;
-const disc = document.getElementById("description").value;
+const incomebtn = ocument.getElementById("btn-income");
+
 
 function addExpense() {
+    const Amount = document.getElementById("amount").value;
+    const disc = document.getElementById("description").value;
     if (Amount === "" || disc === "") {
         alert("Please fill in all the fields.");
         return;
@@ -16,9 +18,14 @@ function addExpense() {
     }
 
     else if (Amount && disc) {
+        if(incomebtn){
+            income += income;
+            income.textContent = Amount;
+        }
+
+
         alert("Expense added successfully!");
         income.textContent = Amount;
-
     }
 
 

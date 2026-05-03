@@ -124,28 +124,49 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 1.25rem;
+      background: var(--surface2);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
    }
 
    .income-btn,
    .expense-btn {
       padding: 10px;
+      border: none;
       border-radius: 8px;
-      font-family: Amasis MT Pro Regular;
+      font-family: var(--font-body);
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.5px;
       cursor: pointer;
+      transition: all 0.2s ease;
       background: transparent;
+      color: var(--text3);
    }
 
-   .income-btn{
-      border: 2px solid #06ff97;
+   .income-btn {
+      background: #06ff97;
+      color: white;
+      box-shadow: 0 2px 8px rgba(62, 207, 142, 0.15);
    }
 
-   .expense-btn{
-      border:2px solid #f81358;
+   .expense-btn {
+      background: #f81358;
+      color: white;
+      box-shadow: 0 2px 8px rgba(248, 113, 113, 0.15);
+   }
+
+   .income-btn:hover:not(.active) {
+      color: white;
+      background: #06ff97;
+      opacity: 0.5;
+   }
+
+   .expense-btn:hover:not(.active) {
+      color: white;
+      background: #f81358;
+      opacity: 0.5;
    }
 
    .form-group input,
