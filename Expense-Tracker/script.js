@@ -1,14 +1,41 @@
-let activeType = 'income';
+let transactions = [];
+let savedData = localStorage.getItem('transactions');
+
+if (savedData) {
+    transactions = JSON.parse(savedData);
+} else {
+    transactions = [];
+}
+
 let totalIncomeAmount = 0;
 let totalExpenseAmount = 0;
+
+for (let i = 0; i < transactions.length; i++) {
+    if (transactions[i].type === 'income') {
+        totalIncomeAmount += transactions[i].amount;
+    } else {
+        totalExpenseAmount += transactions[i].amount;
+    }
+}
+
+let activeType = 'income';
 
 const incomeBtn = document.getElementById("btn-income");
 const expenseBtn = document.getElementById("btn-expense");
 const addBtn = document.getElementById("add-btn");
 const balance = document.getElementById("netBalance");
-const totalIncomeEl = document.getElementById("totalIncome");
-const totalExpenseEl = document.getElementById("totalExpense");
+const totalIncome = document.getElementById("totalIncome");
+const totalExpense = document.getElementById("totalExpense");
 
+
+function loadFromStorage() {
+    const netBalance = totalIncomeAmount - totalExpenseAmount;
+    totalIncome.textContent = 'Rs. ' + totalIncomeAmount.toFixed(2);
+    totalExpense.textContent = 'Rs. ' + totalExpenseAmount.toFixed(2);
+    balance.textContent = 'Rs. ' + netBalance.toFixed(2);
+}
+
+loadFromStorage(); // ← page load-ல call பண்ணு
 
 function selectType(type) {
     activeType = type;
@@ -42,6 +69,16 @@ function addTransaction() {
         return;
     }
 
+    //object create for Array
+    const newTransaction = {
+        id: Date.now(),
+        type: activeType,
+        amount: amount,
+        description: description
+    };
+    transactions.push(newTransaction);
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+
     if (activeType === 'income') {
         totalIncomeAmount += amount;
     } else {
@@ -50,8 +87,8 @@ function addTransaction() {
 
     const netBalance = totalIncomeAmount - totalExpenseAmount;
 
-    totalIncomeEl.textContent = 'Rs. ' + totalIncomeAmount.toFixed(2);
-    totalExpenseEl.textContent = 'Rs. ' + totalExpenseAmount.toFixed(2);
+    totalIncome.textContent = 'Rs. ' + totalIncomeAmount.toFixed(2);
+    totalExpense.textContent = 'Rs. ' + totalExpenseAmount.toFixed(2);
     balance.textContent = 'Rs. ' + netBalance.toFixed(2);
 
     // input box clear

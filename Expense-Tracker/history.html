@@ -11,34 +11,46 @@
 
 <body>
     <nav>
-        <button class="logo-btn">ET</button>
-        <div class="logo">Expense Tracker<span>se</span></div>
+        <div class="logo">
+            <div class="logo-box">ET</div>
+            <div class="logo-hed">Expense Tracker</div>
+        </div>
         <ul>
-    
             <li><a href="index.html">Home</a></li>
             <li><a href="history.html">History</a></li>
         </ul>
         <button class="user-profile">👤 User Profile</button>
     </nav>
 
+
     <div class="history-box">
         <div class="history-box-heading">
             <p class="history">History</p>
             <h1 id="history-title">Transactions</h1>
         </div>
-        <div class="count-item" id="transactionCount">0 items</div>
-        <!-- <button class="btn" id="clear-btn">clear All</button> -->
+        <div class="count-item" id="transactionCount">0 </div>
+
+        <button class="btn" id="clear-btn" onclick="clearAll()">clear All</button>
     </div>
 
-    <ul class="transaction-list" id="transactionList" aria-live="polite"></ul>
 
+    <div class="history-box" id="history-box-id">
+        <div class="filter-btn">
+            <button id="btn-all" class="filter-active" onclick="filterTransactions('all')">All</button>
+            <button id="btn-income" onclick="filterTransactions('income')">Income</button>
+            <button id="btn-expense" onclick="filterTransactions('expense')">Expense</button>
+        </div>
+        <hr>
+        <ul class="transaction-list" id="transactionList" aria-live="polite"></ul>
+    </div>
     <div class="history-box" id="emptyState">
-        <div class="empty-icon" aria-hidden="true"></div>
-        <h3>No transactions yet</h3>
-        <p>Add your first income or expense to begin tracking your balance.</p>
+        <div class="empty-icon" aria-hidden="true">
+            <h3>No transactions yet</h3>
+            <p>Add your first income or expense to begin tracking your balance.</p>
+        </div>
     </div>
 
-
+    <script src="history.js"></script>
 </body>
 
 </html>

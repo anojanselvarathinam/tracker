@@ -52,7 +52,7 @@
 
    .card-label-I {
       font-size: 13px;
-      color: #06ff1b;
+      color: #00c853;
       font-weight: 500;
       margin-bottom: 8px;
    }
@@ -74,7 +74,7 @@
    }
 
    .card-income .card-value {
-      color: #06ff1b;
+      color: #00c853;
    }
 
    .card-expense .card-value {
@@ -141,7 +141,7 @@
    }
 
    .income-btn {
-      background: #06ff97;
+      background: #00c853;
       color: white;
       box-shadow: 0 2px 8px rgba(62, 207, 142, 0.15);
       opacity: 0.5;
@@ -156,7 +156,7 @@
 
    .income-btn:hover:not(.active) {
       color: white;
-      background: #06ff1b;
+      background: #00c853;
       opacity: 1;
    }
 
@@ -168,7 +168,7 @@
 
    .active-income {
       opacity: 1;
-      background-color: #06ff1b;
+      background-color: #00c853;
       color: white;
    }
 
@@ -227,3 +227,42 @@
       background: linear-gradient(135deg, #f9b8d4, #f06292);
       color: white;
    }
+
+   .add-btn-income {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #00c853;
+    color: white;
+}
+
+.add-btn-expense {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f81358;
+    color: white;
+}
+
+.active-expense {
+    background-color: #f81358 !important;
+}
+
+.btn-submit {
+    display: flex;
+    justify-content: center;
+}
+
+.add-btn-income,
+.add-btn-expense {
+    width: 80%; 
+    margin-top: 15px;
+}
