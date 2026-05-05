@@ -45,14 +45,14 @@
 
    .card-label {
       font-size: 13px;
-      color: #19d6e4;
+      color: #3e19e4;
       font-weight: 500;
       margin-bottom: 8px;
    }
 
    .card-label-I {
       font-size: 13px;
-      color: #06ff97;
+      color: #00c853;
       font-weight: 500;
       margin-bottom: 8px;
    }
@@ -70,11 +70,11 @@
    }
 
    .card-balance .card-value {
-      color: #19d6e4;
+      color: #3e19e4;
    }
 
    .card-income .card-value {
-      color: #06ff97;
+      color: #00c853;
    }
 
    .card-expense .card-value {
@@ -99,13 +99,8 @@
       margin-bottom: 20px;
    }
 
-   /* .form {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-   } */
-
    .form-group {
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -146,27 +141,41 @@
    }
 
    .income-btn {
-      background: #06ff97;
+      background: #00c853;
       color: white;
       box-shadow: 0 2px 8px rgba(62, 207, 142, 0.15);
+      opacity: 0.5;
    }
 
    .expense-btn {
       background: #f81358;
       color: white;
       box-shadow: 0 2px 8px rgba(248, 113, 113, 0.15);
+      opacity: 0.5;
    }
 
    .income-btn:hover:not(.active) {
       color: white;
-      background: #06ff97;
-      opacity: 0.5;
+      background: #00c853;
+      opacity: 1;
    }
 
    .expense-btn:hover:not(.active) {
       color: white;
       background: #f81358;
-      opacity: 0.5;
+      opacity: 1;
+   }
+
+   .active-income {
+      opacity: 1;
+      background-color: #00c853;
+      color: white;
+   }
+
+   .active-expense {
+      opacity: 1;
+      background-color: #ff1744;
+      color: white;
    }
 
    .form-group input,
@@ -218,3 +227,47 @@
       background: linear-gradient(135deg, #f9b8d4, #f06292);
       color: white;
    }
+
+   .add-btn-income {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #00c853;
+    color: white;
+}
+
+.add-btn-expense {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f81358;
+    color: white;
+}
+
+.active-expense {
+    background-color: #f81358 !important;
+}
+
+.btn-submit {
+    display: flex;
+    justify-content: center;
+}
+
+.add-btn-income,
+.add-btn-expense {
+    width: 80%; 
+    margin-top: 15px;
+}
+
+.error {
+    color: #f81358;
+    font-size: 12px;
+}

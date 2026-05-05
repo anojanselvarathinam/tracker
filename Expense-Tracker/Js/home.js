@@ -59,13 +59,29 @@ function addTransaction() {
     const amount = parseFloat(document.getElementById("amount").value);
     const description = document.getElementById("description").value;
 
-    if (!amount || !description) {
-        alert("Please fill in all the fields.");
+    document.getElementById("amount-empty").textContent = '';
+    document.getElementById("description-empty").textContent = '';
+
+    if (!amount && !description) {
+        document.getElementById("amount-empty").textContent = "Enter your Amount First...";
+        document.getElementById("description-empty").textContent = "Enter your description...";
+        return;
+    }
+
+    if (!amount) {
+        document.getElementById("amount-empty").textContent = "Enter your Amount First...";
+        document.getElementById("description-empty").textContent = "";
+        return;
+    }
+
+    if (!description) {
+        document.getElementById("description-empty").textContent = "Enter your description...";
+        document.getElementById("amount-empty").textContent = "";
         return;
     }
 
     if (amount <= 0) {
-        alert("Amount must be greater than 0.");
+        document.getElementById("amount-empty").textContent = "Amount Must be Graterthan 0...";
         return;
     }
 
@@ -94,4 +110,13 @@ function addTransaction() {
     // input box clear
     document.getElementById("amount").value = '';
     document.getElementById("description").value = '';
+}
+
+// user profile
+let loggedUser = localStorage.getItem('loggedUser');
+document.getElementById('nav-username').textContent = loggedUser;
+
+function logout() {
+    localStorage.removeItem('loggedUser');
+    window.location.href = 'index.html';
 }

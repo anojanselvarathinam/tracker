@@ -100,3 +100,12 @@ function clearAll() {
 
 // page load
 renderTransactions();
+
+// user profile
+let loggedUser = localStorage.getItem('loggedUser');
+document.getElementById('nav-username').textContent = loggedUser;
+
+function logout() {
+    localStorage.removeItem('loggedUser');
+    window.location.href = 'index.html';
+}

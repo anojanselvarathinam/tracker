@@ -3,8 +3,8 @@
 
 <head>
     <title>Expense Tracker</title>
-    <link rel="stylesheet" href="home.css">
-    <link rel="Stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="Stylesheet" href="../css/style.css">
 </head>
 
 <body>
@@ -14,10 +14,11 @@
             <div class="logo-hed">Expense Tracker</div>
         </div>
         <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="home.html">Home</a></li>
             <li><a href="history.html">History</a></li>
         </ul>
-        <button class="user-profile">👤 User Profile</button>
+        <div class="user-profile">Wel Come <span id="nav-username"></span></div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
     </nav>
 
 
@@ -50,10 +51,12 @@
             <div class="form-group">
                 <label>Amount (Rs.)</label>
                 <input type="number" id="amount" placeholder="e.g. 1000" />
+                <span class="error" id="amount-empty"></span>
             </div>
             <div class="form-group">
                 <label>Description</label>
                 <input type="text" id="description" placeholder="e.g. Income, Food or Something.." />
+                <span class="error" id="description-empty"></span>
             </div>
         </div>
         <div class="btn-submit">
@@ -61,7 +64,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="../Js/home.js"></script>
 </body>
 
 </html>
